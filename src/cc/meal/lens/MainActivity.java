@@ -25,7 +25,7 @@ import com.google.zxing.common.HybridBinarizer;
 public final class MainActivity extends Activity {
  private static final String ORIGIN="https://appassets.androidplatform.net/";
  private final ExecutorService bg=Executors.newSingleThreadExecutor();
- private Cloud cloud; private WebView view; private AtomicFile records; private Interpreter engine; private ByteBuffer model;
+ private Updater updates; private Cloud cloud; private WebView view; private AtomicFile records; private Interpreter engine; private ByteBuffer model;
  private boolean busy=false,barcode=false,ready=false,closed=false;
  private String queued=null;
  @Override protected void onCreate(Bundle state){
@@ -54,9 +54,15 @@ public final class MainActivity extends Activity {
    @Override public void onPageFinished(WebView v,String url){ready=true;if(queued!=null){v.evaluateJavascript(queued,null);queued=null;}}
   });
   if(state!=null){barcode=state.getBoolean("barcode");busy=state.getBoolean("busy");}
+  updates=new Updater(this,this::post);view.addJavascriptInterface(updates,"Releases");
   cloud=new Cloud(this,this::post); view.addJavascriptInterface(cloud,"Service"); view.addJavascriptInterface(new Bridge(),"Pocket");view.loadUrl(ORIGIN+"index.html");
  }
  private class Bridge {
+  @JavascriptInterface public void source(String url){
+   if(!Research.publicLink(url))return;
+   runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE));}
+   catch(Exception e){post("notice('无法打开外部浏览器')");}});
+  }
   @JavascriptInterface public String read(){
    try{return new String(records.readFully(),StandardCharsets.UTF_8);}catch(Exception e){return "";}
   }
@@ -93,6 +99,7 @@ public final class MainActivity extends Activity {
  private void reply(String js){runOnUiThread(()->{busy=false;post(js);});}
  @Override protected void onActivityResult(int req,int result,Intent data){
   super.onActivityResult(req,result,data);
+  if(req==Updater.SETTINGS_REQUEST){updates.fromSettings();return;}
   if(req==11)revokeUriPermission(CaptureProvider.URI,Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_READ_URI_PERMISSION);
   if(result!=RESULT_OK){busy=false;if(req==11)CaptureProvider.file(this).delete();return;}
   if(req==13){
@@ -171,5 +178,5 @@ public final class MainActivity extends Activity {
   return scores.toString();
  }
  @Override public void onBackPressed(){view.evaluateJavascript("typeof goBack==='function' && goBack()",res->{if(!"true".equals(res))finish();});}
- @Override protected void onDestroy(){closed=true;cloud.close();view.removeJavascriptInterface("Pocket");view.destroy();bg.submit(()->{if(engine!=null)engine.close();});bg.shutdown();super.onDestroy();}
+ @Override protected void onDestroy(){closed=true;updates.close();cloud.close();view.removeJavascriptInterface("Releases");view.removeJavascriptInterface("Service");view.removeJavascriptInterface("Pocket");view.destroy();bg.submit(()->{if(engine!=null)engine.close();});bg.shutdown();super.onDestroy();}
 }

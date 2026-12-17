@@ -20,10 +20,15 @@ with ZipFile('build/unaligned.apk','a',compression=ZIP_DEFLATED) as z:
    if n.startswith('jni/') and n.endswith('.so'): z.writestr(n.replace('jni/','lib/'),a.read(n))
 PY
 "$BT/zipalign" -f -p 4 build/unaligned.apk build/unsigned.apk
-if [ ! -e build/demo-key.p12 ]; then
+SIGN_STORE="${SIGN_STORE:-build/demo-key.p12}"
+if [ ! -e "$SIGN_STORE" ] && [ "$SIGN_STORE" != "build/demo-key.p12" ]; then
+  echo "Signing keystore not found" >&2; exit 1
+fi
+if [ ! -e "$SIGN_STORE" ]; then
   keytool -genkeypair -noprompt -alias localmeal -keyalg RSA -keysize 3072 -validity 3650 -keystore build/demo-key.p12 -storepass android -keypass android -dname "CN=Local Meal Lens, O=Prototype, C=JP"
 fi
-"$BT/apksigner" sign --ks build/demo-key.p12 --ks-pass pass:android --key-pass pass:android --v4-signing-enabled false --out dist/Shiguang-2.0.apk build/unsigned.apk
-"$BT/apksigner" verify --verbose dist/Shiguang-2.0.apk
-"$BT/aapt" dump badging dist/Shiguang-2.0.apk | head -25
-ls -lh dist/Shiguang-2.0.apk
+export SIGN_PASS="${SIGN_PASS:-android}" KEY_PASS="${KEY_PASS:-${SIGN_PASS:-android}}"
+"$BT/apksigner" sign --ks "$SIGN_STORE" --ks-pass env:SIGN_PASS --key-pass env:KEY_PASS --v4-signing-enabled false --out dist/Shiguang-2.1.apk build/unsigned.apk
+"$BT/apksigner" verify --verbose dist/Shiguang-2.1.apk
+"$BT/aapt" dump badging dist/Shiguang-2.1.apk | head -25
+ls -lh dist/Shiguang-2.1.apk

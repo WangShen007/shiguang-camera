@@ -59,3 +59,28 @@ label.checkLine input[type=checkbox]{width:19px;height:19px;min-height:0;flex:no
 @keyframes blinkSoft{50%{box-shadow:0 0 0 5px #67b47724}}
 @media(max-height:720px){.framePhoto .imageTop.scan{height:34%}.framePhoto.reading .imageTop,.framePhoto.savedFrame .imageTop{height:calc(100% - 190px)}.framePhoto .detailMacros{margin:7px 0}.framePhoto .rowTitle{margin-top:10px;padding-top:7px}.imageTop.scan .brackets{top:25%}.innerContent{padding-left:15px;padding-right:15px}.rise footer{padding:9px 15px}}
 @media(max-height:540px){.imageTop .brackets{display:none}.framePhoto .imageTop.scan{height:24%}.framePhoto.reading .imageTop,.framePhoto.savedFrame .imageTop{height:38%}.imageTop .topTools{top:7px}.framePhoto .rise{margin-top:-12px}.rise footer{padding:7px 12px}}
+.researchMiss,.researchRow,.releaseBox,.evidence{padding:15px;background:#f0f6f1;border-radius:18px;overflow-wrap:anywhere}
+.researchMiss{margin:10px 0;padding:12px 14px}
+.researchMiss button,.sourceLink,.source{font-size:13px;color:#31704b;font-weight:550;line-height:1.5;padding:8px 0 2px;text-align:left;overflow-wrap:anywhere}
+.researchMiss .secondary{color:#5b687e;font-weight:400}
+.miniMark{font-size:11px;display:inline-block;border-radius:7px;color:#366747;background:#d9ebdd;padding:3px 7px}
+.researchRow{background:#f6f7fb;border:1px solid #e8ecf4}
+.researchRow .soft{margin-top:12px;background:#e1efdf;color:#255537}
+.researchRow .spread strong{max-width:70%}
+.webMacros{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+.webMacros b{display:block;font-size:14px;font-weight:650}
+.webMacros span:first-child b{color:#337752}
+#webPortion .webMacros{margin:0}
+.evidence p{font-size:13px;margin:8px 0;line-height:1.7}
+.lookStatus,#researchStatus,.releaseMsg{color:#52637c;font-size:13px}
+.lookStatus i{display:inline-block;vertical-align:middle;height:10px;width:10px;border-radius:50%;background:#418c56;margin:0 10px;animation:blinkSoft 1.4s infinite}
+#releaseState>*{margin-top:12px}
+#releaseState h2{font-size:18px}
+.releaseBox small{display:block;margin-top:4px}
+#webQuery[readonly]{opacity:.7}
+.sourcePills{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.sourcePills .lookup{font-size:11px;padding:5px 9px}
+.sourcePills .source{max-width:60%;overflow-wrap:anywhere}
+#webChoices:empty,#researchStatus:empty{display:none}
+.grams .grow{overflow-wrap:anywhere}
+@media(max-width:350px){.webMacros b{font-size:12px}.webMacros span small{font-size:10px}.researchMiss button{font-size:12px}.sourcePills .source{max-width:100%}}

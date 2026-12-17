@@ -2,7 +2,7 @@
 # Smoke test on a connected Android test device or emulator.
 # Installs only the supplied debug/test APK. No user photos or permissions are needed.
 set -eu
-APK="${1:-dist/Shiguang-2.0.apk}"
+APK="${1:-dist/Shiguang-2.1.apk}"
 adb get-state
 adb install -r "$APK"
 adb shell am start -W -n cc.meal.lens/.MainActivity

@@ -10,7 +10,7 @@ function nutrients(){
   content+=names.map((name,i)=>{let sum=0,count=0; rows.forEach((row,j)=>{if(row&&row[i+6]!=null){sum+=draft[j].grams*row[i+6]/100;count++}});return '<div class="spread"><span>'+name+' <small>覆盖 '+count+'/'+rows.length+' 项</small></span><strong>'+(count?+sum.toFixed(2)+' '+(i?'mg':'g'):'—')+'</strong></div>'}).join('')
   content+='<p class="tip">只合计查得到的食材，空缺不表示为零。中文食物按相近配方参考；英文条目使用对应的 USDA 记录。烹调和调味可能改变实际数值。</p>'
  }else content+='<div class="well info">这份餐食没有可靠的微量营养记录。可拆成食材，或用英文搜索 USDA 数据库。</div>'
- content+='<h3>参考条目</h3>'+rows.map((row,i)=>'<div><b>'+txt(draft[i].name)+'</b> · '+fmt(draft[i].grams)+' g<br><small>'+(row?'FDC '+row[1]+' · '+txt(row[0]):'未匹配数据')+'</small></div>').join('')
+ content+='<h3>参考条目</h3>'+rows.map((row,i)=>'<div><b>'+txt(draft[i].name)+'</b> · '+fmt(draft[i].grams)+' '+unitOf(draft[i])+'<br><small>'+(row?'FDC '+row[1]+' · '+txt(row[0]):draft[i].evidence?'联网营养表 · 仅基础营养':'未匹配数据')+'</small></div>').join('')
  sheet('营养明细','<div class="stack">'+content+primary('返回餐食','detail()','soft')+'</div>',detail)
 }
 
